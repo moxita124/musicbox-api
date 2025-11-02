@@ -42,6 +42,9 @@ Este proyecto sigue un diseño de Arquitectura Hexagonal para aislar la lógica 
 
 ### Listas de Reproducción (Playlists)
 
+* **`GET /api/playlists`**
+    * Obtiene una lista de todas las playlists creadas.
+
 * **`POST /api/playlists`**
     * Crea una nueva lista de reproducción.
     * **Body (JSON):**
@@ -51,8 +54,12 @@ Este proyecto sigue un diseño de Arquitectura Hexagonal para aislar la lógica 
         }
         ```
 
+* **`POST /api/playlists/{playlistId}/songs/{songId}`**
+    * Añade una canción existente a una playlist existente.
+    * Usa los IDs de la playlist y la canción en la URL.
+
 ## 🗓️ Siguientes Pasos
 
-* [ ] Conectar este backend a un frontend en **React**.
-* [ ] Implementar el endpoint para añadir canciones a una playlist.
-* [ ] Implementar el endpoint para ver el contenido de una playlist.
+* [X] Conectar este backend a un frontend en **React** (Proyecto: `musicbox-ui`).
+* [X] Implementar el endpoint para ver el contenido de una playlist (`GET /api/playlists`).
+* [X] Implementar el endpoint para añadir canciones a una playlist (`POST /api/playlists/{playlistId}/songs/{songId}`).

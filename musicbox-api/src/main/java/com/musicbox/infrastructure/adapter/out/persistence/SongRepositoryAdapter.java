@@ -7,6 +7,7 @@ import com.musicbox.infrastructure.adapter.out.persistence.mapper.SongMapper;
 import com.musicbox.infrastructure.adapter.out.persistence.repository.SpringDataSongRepository;
 import org.springframework.stereotype.Component;
 import java.util.List;
+import java.util.Optional;
 
 @Component
 public class SongRepositoryAdapter implements SongRepositoryPort {
@@ -22,5 +23,10 @@ public class SongRepositoryAdapter implements SongRepositoryPort {
         List<SongEntity> entities = jpaRepository.findAll();
         return SongMapper.toDomainList(entities);
     }
-    
+
+    @Override
+    public Optional<Song> findById(Long id) {
+        return jpaRepository.findById(id)
+            .map(SongMapper::toDomain);
+    }
 }
