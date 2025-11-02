@@ -5,6 +5,6 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
 @Repository
-public class SpringDataPlaylistRepository extends JpaRepository<PlaylistEntity, Long> {
+public interface SpringDataPlaylistRepository extends JpaRepository<PlaylistEntity, Long> {
     
 }

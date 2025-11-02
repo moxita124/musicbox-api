@@ -10,7 +10,10 @@ import java.util.List;
 
 @Component
 public class SongRepositoryAdapter implements SongRepositoryPort {
-    public SongRepositoryAdapter(SpringDataSongRepository jpaRepoitory){
+    
+    private final SpringDataSongRepository jpaRepository;
+
+    public SongRepositoryAdapter(SpringDataSongRepository jpaRepository){
         this.jpaRepository = jpaRepository;
     }
 

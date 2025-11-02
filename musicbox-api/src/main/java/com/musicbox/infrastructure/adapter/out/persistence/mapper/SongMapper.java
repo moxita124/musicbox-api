@@ -15,6 +15,7 @@ public class SongMapper {
                 entity.getDurationInSeconds()
         );
     }
+    
     public static SongEntity toEntity(Song domain){
         SongEntity entity = new SongEntity();
         entity.setId(domain.getId());
@@ -24,7 +25,14 @@ public class SongMapper {
         entity.setDurationInSeconds(domain.getDurationInSeconds());
         return entity;
     }
+    
     public static List<Song> toDomainList(List<SongEntity> entities){
         return entities.stream().map(SongMapper::toDomain).collect(Collectors.toList());
+    }
+
+    public static List<SongEntity> toEntityList(List<Song> domains) {
+        return domains.stream()
+            .map(SongMapper::toEntity)
+            .collect(Collectors.toList());
     }
 }

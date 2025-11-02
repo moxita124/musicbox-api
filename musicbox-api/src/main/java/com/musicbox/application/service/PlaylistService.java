@@ -1,14 +1,15 @@
 package com.musicbox.application.service;
 
 import com.musicbox.domain.model.Playlist;
-import com.musicbox.domain.ports.in.CreatePlayListUseCase;
-import com.musicbox.domain.ports.out.PlaylistRepositoryPort;    
+import com.musicbox.domain.ports.in.CreatePlaylistUseCase; 
+import com.musicbox.domain.ports.out.PlaylistRepositoryPort;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
 
 @Service
-public class PlaylistService implements CreatePlayListUseCase {
+public class PlaylistService implements CreatePlaylistUseCase { 
+
     private final PlaylistRepositoryPort playlistRepositoryPort;
 
     public PlaylistService(PlaylistRepositoryPort playlistRepositoryPort) {
@@ -22,5 +23,4 @@ public class PlaylistService implements CreatePlayListUseCase {
         newPlaylist.setSongs(new ArrayList<>());
         return playlistRepositoryPort.save(newPlaylist);
     }
-    
 }

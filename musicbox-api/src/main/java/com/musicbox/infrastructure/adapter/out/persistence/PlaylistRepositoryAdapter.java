@@ -9,9 +9,10 @@ import org.springframework.stereotype.Component;
 
 @Component
 public class PlaylistRepositoryAdapter implements PlaylistRepositoryPort {
+    
     private final SpringDataPlaylistRepository jpaRepository;
 
-    public PlaylistRepositoryAdapter(SpringDataPlaylistRepository JpaRepository){
+    public PlaylistRepositoryAdapter(SpringDataPlaylistRepository jpaRepository){
         this.jpaRepository = jpaRepository;
     }
 
@@ -19,8 +20,7 @@ public class PlaylistRepositoryAdapter implements PlaylistRepositoryPort {
     public Playlist save(Playlist playlist){
         PlaylistEntity entityToSave = PlaylistMapper.toEntity(playlist);
         PlaylistEntity savedEntity = jpaRepository.save(entityToSave);
-        return PlaylistMapper.toDomain(savedEntity)
-        
+        return PlaylistMapper.toDomain(savedEntity);
     }
     
 }
