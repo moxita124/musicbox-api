@@ -4,7 +4,9 @@ import com.musicbox.domain.model.Playlist;
 import com.musicbox.domain.ports.in.AddSongToPlaylistUseCase;
 import com.musicbox.domain.ports.in.CreatePlaylistUseCase;
 import com.musicbox.domain.ports.in.GetPlaylistsUseCase;
-import lombok.Data;
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.NotBlank;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -28,8 +30,9 @@ public class PlaylistController {
     }
 
     @PostMapping
-    public Playlist createPlaylist(@RequestBody CreatePlaylistRequest request) {
-        return createPlaylistUseCase.createPlaylist(request.getName());
+    @ResponseStatus(HttpStatus.CREATED)
+    public Playlist createPlaylist(@Valid @RequestBody CreatePlaylistRequest request) {
+        return createPlaylistUseCase.createPlaylist(request.name());
     }
 
     @GetMapping
@@ -41,14 +44,9 @@ public class PlaylistController {
     public ResponseEntity<Playlist> addSongToPlaylist(
             @PathVariable Long playlistId, 
             @PathVariable Long songId) {
-        
         Playlist updatedPlaylist = addSongToPlaylistUseCase.addSongToPlaylist(playlistId, songId);
         return ResponseEntity.ok(updatedPlaylist);
     }
 
-
-    @Data
-    static class CreatePlaylistRequest {
-        private String name;
-    }
+    record CreatePlaylistRequest(@NotBlank String name) {}
 }
